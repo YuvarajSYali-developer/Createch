@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrecastIQ Decision Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>PrecastIQ Decision Dashboard</h1>
+      <p>Compare current yard conditions with AI-recommended ideal strategy</p>
+    </div>
+    <a href="/" class="ghost-btn">Landing</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Input Conditions</h2>
+      <div class="form-grid">
+        <label>Cement<input id="cement" type="number" value="380" /></label>
+        <label>Slag<input id="slag" type="number" value="50" /></label>
+        <label>Fly Ash<input id="flyash" type="number" value="20" /></label>
+        <label>Water<input id="water" type="number" value="165" /></label>
+        <label>Superplasticizer<input id="sp" type="number" value="6.5" step="0.1" /></label>
+        <label>Coarse Agg<input id="coarse" type="number" value="950" /></label>
+        <label>Fine Agg<input id="fine" type="number" value="780" /></label>
+
+        <label>Project Type
+          <select id="projectType"><option value="building">Building</option><option value="infrastructure">Infrastructure</option></select>
+        </label>
+        <label>Element Type
+          <select id="elementType">
+            <option value="slab">Slab</option>
+            <option value="wall_panel">Wall Panel</option>
+            <option value="beam">Beam</option>
+            <option value="column">Column</option>
+            <option value="girder">Girder</option>
+            <option value="tunnel_segment">Tunnel Segment</option>
+            <option value="paver">Paver</option>
+          </select>
+        </label>
+        <label>Indian City Preset
+          <select id="cityPreset">
+            <option value="custom">Custom</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="chennai">Chennai</option>
+            <option value="bengaluru">Bengaluru</option>
+            <option value="ahmedabad">Ahmedabad</option>
+            <option value="kolkata">Kolkata</option>
+            <option value="shimla">Shimla</option>
+          </select>
+        </label>
+        <label>Live Location (City)
+          <input id="livePlace" type="text" value="Chennai" />
+        </label>
+
+        <label>Region
+          <select id="region">
+            <option value="composite">Composite</option>
+            <option value="coastal">Coastal</option>
+            <option value="hot_dry">Hot Dry</option>
+            <option value="hot_humid">Hot Humid</option>
+            <option value="temperate">Temperate</option>
+            <option value="cold">Cold</option>
+          </select>
+        </label>
+
+        <label>Ambient Temp (C)<input id="ambient" type="number" value="32" /></label>
+        <label>Humidity (%)<input id="humidity" type="number" value="70" /></label>
+        <label>Rainfall (mm/day)<input id="rainfall" type="number" value="2" /></label>
+        <label>Target Strength (MPa)<input id="target" type="number" value="15" /></label>
+        <label>Mould Count<input id="moulds" type="number" value="50" /></label>
+
+        <label>Current Curing Temp (C)<input id="currentTemp" type="number" value="25" /></label>
+        <label>Current Curing Method
+          <select id="currentMethod">
+            <option value="0">Cold</option><option value="1" selected>Ambient</option><option value="2">Hot</option><option value="3">Steam</option>
+          </select>
+        </label>
+        <label>Current Automation
+          <select id="currentAuto">
+            <option value="0">Low</option><option value="1">Basic</option><option value="2">Semi</option><option value="3" selected>High</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="runBtn" class="cta">Optimize Strategy</button>
+        <button id="liveBtn" class="ghost-btn">Use Live Conditions</button>
+        <button id="liveRunBtn" class="ghost-btn">Live + Optimize</button>
+        <button id="pdfBtn" class="ghost-btn">Export PDF Report</button>
+      </div>
+    </section>
+
+    <section class="panel" id="reportRoot">
+      <h2>AI Recommendation Report</h2>
+      <div id="status" class="status">Submit inputs to get recommendation.</div>
+      <div id="idealCard"></div>
+      <div id="comparison"></div>
+      <div id="chartCards"></div>
+      <div id="tips"></div>
+      <div id="topTable"></div>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
